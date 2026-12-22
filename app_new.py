@@ -5,12 +5,14 @@ import sqlite3
 from datetime import datetime
 
 from flask import Flask, render_template, request, jsonify
+from flask_cors import CORS
 from dotenv import load_dotenv
 from google import genai
 
 load_dotenv()
 
 app = Flask(__name__)
+CORS(app) 
 
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
