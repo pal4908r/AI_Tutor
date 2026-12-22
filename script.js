@@ -1,4 +1,6 @@
 
+const API_BASE_URL = "https://ai-tutor-27s3.onrender.com"; // <-- Paste your exact Render URL here (no trailing slash)
+
 let studentLevel = "Beginner";
 let studentName = "Student";
 let currentQuestion = "";
@@ -21,7 +23,8 @@ async function api(url, data = null) {
         options.body = JSON.stringify(data);
     }
 
-    const response = await fetch(url, options);
+    const fullUrl = url.startsWith("http") ? url : `${API_BASE_URL}${url}`;
+    const response = await fetch(fullUrl, options);
     const result = await response.json();
 
     if (!response.ok) {
